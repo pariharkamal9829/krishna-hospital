@@ -1363,8 +1363,10 @@ footer {
 }
 
 /* ============================================================
-   RESPONSIVE
+   RESPONSIVE – COMPLETE MOBILE-FIRST
    ============================================================ */
+
+/* ── 1024px – Tablet Landscape ── */
 @media (max-width: 1024px) {
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-visual { display: none; }
@@ -1372,28 +1374,252 @@ footer {
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 768px) {
-  .header-inner { flex-wrap: wrap; }
-  nav { display: none; width: 100%; padding: 10px 0; }
-  nav.open { display: block; }
-  nav ul { flex-direction: column; gap: 2px; }
-  nav ul li a { padding: 11px 10px; border-radius: var(--radius-sm); }
-  .hamburger { display: flex; }
+  .specialty-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: 1fr; }
   .info-grid { grid-template-columns: 1fr; }
   .appt-wrapper { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; }
-  .hero-btns { flex-direction: column; align-items: flex-start; }
-  .cta-btns { flex-direction: column; align-items: center; }
 }
+
+/* ── 768px – Tablet Portrait ── */
+@media (max-width: 768px) {
+  /* Header */
+  .header-inner { flex-wrap: wrap; padding: 10px 0; }
+  nav { display: none; width: 100%; padding: 8px 0 14px; border-top: 1px solid var(--border); margin-top: 8px; }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; gap: 2px; }
+  nav ul li a { padding: 12px 14px; border-radius: var(--radius-sm); font-size: .92rem; }
+  nav ul li a:hover, nav ul li a.active { background: var(--light-bg); }
+  .nav-emergency-btn { margin-top: 6px; justify-content: center; text-align: center; border-radius: var(--radius-sm) !important; }
+  .hamburger { display: flex; }
+  .logo-text h1 { font-size: 1.1rem; }
+  .logo-text .logo-sub { font-size: .66rem; }
+  .logo-icon { width: 46px; height: 46px; font-size: 1.3rem; border-radius: 11px; }
+
+  /* Hero */
+  .hero { padding: 50px 0 44px; }
+  .hero-title { font-size: 2rem; letter-spacing: -.3px; }
+  .hero-subtitle { font-size: .95rem; }
+  .hero-desc { font-size: .92rem; }
+  .hero-btns { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-btns .btn { justify-content: center; width: 100%; padding: 14px; font-size: .95rem; }
+  .hero-stats { gap: 0; padding-top: 24px; margin-top: 32px; justify-content: space-between; }
+  .hero-stat { padding: 0 16px 0 0; margin-right: 16px; }
+  .hero-stat-num { font-size: 1.5rem; }
+  .hero-location-badge { font-size: .72rem; padding: 5px 14px; }
+
+  /* Sections */
+  section { padding: 52px 0; }
+  .container { padding: 0 16px; }
+  .section-title { font-size: 1.6rem; }
+  .section-desc { font-size: .92rem; margin-bottom: 32px; }
+
+  /* Stats band */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .stat-item { padding: 20px 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.1); }
+  .stat-num { font-size: 2rem; }
+
+  /* About */
+  .about-main-card { padding: 32px 20px; }
+  .about-stat-pill { display: none; }
+
+  /* Services */
+  .services-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .service-card { padding: 20px 16px; }
+  .sc-icon { width: 46px; height: 46px; font-size: 1.4rem; margin-bottom: 12px; }
+  .service-card h3 { font-size: .92rem; }
+  .service-card p { font-size: .82rem; }
+
+  /* Specialty */
+  .specialty-grid { grid-template-columns: 1fr; gap: 16px; }
+  .specialty-card-header { padding: 28px 24px 22px; }
+  .specialty-card-body { padding: 20px 24px; }
+
+  /* Doctors */
+  .doctors-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .doctor-card-top { padding: 24px 16px 18px; }
+  .doctor-avatar-wrap { width: 72px; height: 72px; font-size: 2.2rem; }
+  .doctor-name { font-size: .95rem; }
+
+  /* Why choose */
+  .why-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .why-card { padding: 18px 14px; }
+  .why-card-icon { width: 50px; height: 50px; font-size: 1.4rem; }
+
+  /* Emergency */
+  .emergency-section { padding: 52px 0; }
+  .emg-title { font-size: 1.6rem; }
+  .emg-phone-box { font-size: 1.2rem; padding: 13px 24px; }
+
+  /* CTA */
+  .cta-section { padding: 52px 0; }
+  .cta-title { font-size: 1.5rem; }
+  .cta-btns { flex-direction: column; align-items: stretch; gap: 10px; max-width: 320px; margin: 0 auto; }
+  .cta-btns .btn { justify-content: center; width: 100%; }
+
+  /* Forms */
+  .form-card { padding: 24px 18px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .appt-wrapper { gap: 32px; }
+
+  /* Departments */
+  .dept-grid { grid-template-columns: 1fr; gap: 14px; }
+  .dept-category-heading { font-size: .92rem; margin: 36px 0 16px; }
+
+  /* Contact */
+  .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+  .contact-info-card { padding: 22px 18px; }
+
+  /* Info / patient */
+  .info-grid { grid-template-columns: 1fr; gap: 16px; }
+
+  /* FAQ */
+  .faq-q { padding: 16px 18px; font-size: .9rem; }
+  .faq-a { padding: 0 18px 16px; font-size: .86rem; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 10px; }
+  footer { padding: 48px 0 0; }
+
+  /* Page banner */
+  .page-banner { padding: 40px 0 32px; }
+  .page-banner h1 { font-size: 1.6rem; }
+
+  /* Buttons general */
+  .btn { padding: 12px 22px; font-size: .88rem; }
+  .btn-sm { padding: 9px 16px; font-size: .8rem; }
+
+  /* Dark toggle */
+  .dark-toggle { width: 44px; height: 44px; bottom: 90px; right: 16px; font-size: 1.1rem; }
+  .float-emergency-btn { width: 52px; height: 52px; bottom: 20px; right: 16px; font-size: 1.4rem; }
+}
+
+/* ── 480px – Mobile Portrait ── */
 @media (max-width: 480px) {
-  section { padding: 56px 0; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .specialty-grid { grid-template-columns: 1fr; }
-  .btn { padding: 11px 22px; font-size: .88rem; }
-  .hero-title { font-size: 2rem; }
-  .form-card { padding: 24px 20px; }
+  /* Header */
+  .logo-text h1 { font-size: 1rem; }
+  .logo-icon { width: 40px; height: 40px; font-size: 1.1rem; border-radius: 10px; }
+  .lang-bar-text { display: none; }
+
+  /* Hero */
+  .hero { padding: 40px 0 36px; }
+  .hero-title { font-size: 1.75rem; }
+  .hero-stats { flex-wrap: wrap; justify-content: flex-start; gap: 16px 0; }
+  .hero-stat { padding: 0 20px 0 0; margin-right: 20px; border-right: 1px solid rgba(255,255,255,.12); }
+  .hero-stat:nth-child(2n) { border-right: none; }
+  .hero-stat-num { font-size: 1.3rem; }
+  .hero-stat-label { font-size: .68rem; }
+
+  /* Sections */
+  section { padding: 44px 0; }
+  .container { padding: 0 14px; }
+  .section-title { font-size: 1.4rem; letter-spacing: -.2px; }
+  .section-tag { font-size: .68rem; padding: 4px 12px; }
+
+  /* Services – single column on very small screens */
+  .services-grid { grid-template-columns: 1fr; gap: 12px; }
+  .service-card { padding: 18px 16px; display: flex; align-items: flex-start; gap: 14px; }
+  .service-card::before { display: none; }
+  .sc-icon { width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: 0; flex-shrink: 0; }
+  .service-card-text { flex: 1; }
+  .service-card h3 { font-size: .9rem; margin-bottom: 4px; }
+  .service-card p { font-size: .8rem; }
+
+  /* Doctors – single column */
+  .doctors-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* Why – single column */
+  .why-grid { grid-template-columns: 1fr; gap: 10px; }
+  .why-card { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; }
+  .why-card-icon { width: 44px; height: 44px; flex-shrink: 0; margin: 0; font-size: 1.3rem; }
+
+  /* Stats */
+  .stats-band { padding: 32px 0; }
+  .stat-num { font-size: 1.7rem; }
+
+  /* About card */
+  .about-main-card { padding: 24px 16px; }
+  .about-main-icon { font-size: 3rem; }
+  .about-main-title { font-size: 1.1rem; }
+
+  /* Emergency */
+  .emg-title { font-size: 1.4rem; }
+  .emg-phone-box { font-size: 1.1rem; padding: 11px 20px; flex-direction: column; gap: 4px; }
+  .emergency-badge { font-size: .7rem; }
+
+  /* Form */
+  .form-card { padding: 20px 14px; }
+  .form-input, .form-select, .form-textarea { font-size: .88rem; padding: 10px 12px; }
+  .form-submit { font-size: .9rem; padding: 14px; }
+
+  /* FAQ */
+  .faq-q { padding: 14px 16px; font-size: .86rem; }
+  .faq-a { padding: 0 16px 14px; font-size: .84rem; }
+  .faq-arrow { width: 24px; height: 24px; font-size: .78rem; }
+
+  /* Footer */
+  .footer-logo-name { font-size: .95rem; }
+  .footer-col h4 { font-size: .82rem; }
+  .footer-col ul li a { font-size: .82rem; }
+  .footer-contact-row { font-size: .82rem; }
+  .footer-copyright { font-size: .74rem; }
+
+  /* Buttons */
+  .btn { padding: 11px 20px; font-size: .86rem; }
+  .hero-btns .btn { padding: 14px 20px; font-size: .92rem; }
+
+  /* Page banner */
+  .page-banner { padding: 32px 0 26px; }
+  .page-banner h1 { font-size: 1.4rem; }
+  .breadcrumb { font-size: .72rem; }
+
+  /* Specialty */
+  .specialty-features li { font-size: .84rem; }
+
+  /* Dept */
+  .dept-card { padding: 18px 16px; }
+  .dept-card h3 { font-size: .92rem; }
+
+  /* Contact */
+  .contact-info-card { padding: 18px 16px; }
+  .cr-icon-wrap { width: 36px; height: 36px; font-size: 1rem; }
+
+  /* Floats */
+  .dark-toggle { width: 40px; height: 40px; bottom: 80px; right: 14px; font-size: 1rem; }
+  .float-emergency-btn { width: 48px; height: 48px; bottom: 18px; right: 14px; font-size: 1.3rem; }
+}
+
+/* ── 360px – Very Small Phones ── */
+@media (max-width: 360px) {
+  .container { padding: 0 12px; }
+  .hero-title { font-size: 1.55rem; }
+  .section-title { font-size: 1.25rem; }
+  nav ul li a { font-size: .86rem; padding: 10px 12px; }
+  .btn { padding: 10px 16px; font-size: .82rem; }
+  .hero-btns .btn { padding: 12px 16px; }
+  .stat-num { font-size: 1.5rem; }
+}
+
+/* ── Touch improvements ── */
+@media (hover: none) and (pointer: coarse) {
+  .service-card:hover,
+  .doctor-card:hover,
+  .why-card:hover,
+  .dept-card:hover,
+  .specialty-card:hover,
+  .faq-item:hover { transform: none; }
+  nav ul li a { min-height: 44px; display: flex; align-items: center; }
+  .btn { min-height: 44px; }
+  .faq-q { min-height: 48px; }
+  .hamburger { min-width: 44px; min-height: 44px; justify-content: center; }
+  .lang-btn { min-height: 32px; }
+}
+
+/* ── Safe area for notch phones ── */
+@supports (padding: max(0px)) {
+  .lang-bar { padding-top: max(7px, env(safe-area-inset-top)); }
+  footer .footer-bottom { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  .float-emergency-btn { bottom: max(20px, env(safe-area-inset-bottom)); }
+  .dark-toggle { bottom: max(80px, calc(env(safe-area-inset-bottom) + 70px)); }
 }
